@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Little World 💗</title>
+<style>
+:root{--cream:#fff8ef;--pink:#f7d9df;--rose:#c85b72;--ink:#59434a;--lav:#e9e1f4}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff8ef,#fde8ed);color:var(--ink);font-family:Georgia,serif;text-align:center}
+.page{min-height:100vh;padding:38px 18px;display:none;align-items:center;justify-content:center;flex-direction:column}.page.active{display:flex}
+.panel{width:min(680px,100%);background:#fffdf9eF;border:1px solid #f2d5d9;border-radius:26px;padding:30px 22px;box-shadow:0 12px 35px #a85d6b18}
+h1{font-size:clamp(2rem,7vw,3.2rem);color:#b94e68;margin:8px 0 18px}h2{color:#b94e68}p{font-size:1.12rem;line-height:1.75}
+button{border:0;border-radius:999px;padding:13px 22px;background:#c85b72;color:white;font-size:1rem;cursor:pointer;margin:8px}button:active{transform:scale(.98)}
+input{padding:13px;border:1px solid #e5b9c2;border-radius:14px;font-size:1rem;width:min(250px,90%);text-align:center}
+.hidden{display:none!important}.small{font-size:.92rem;color:#876c73}
+.envelope{width:210px;height:135px;background:#f1d8c7;position:relative;margin:30px auto;border-radius:8px;cursor:pointer;box-shadow:0 8px 20px #744b4422}
+.envelope:before{content:"";position:absolute;inset:0;background:#e9c8bd;clip-path:polygon(0 0,100% 0,50% 60%);border-radius:8px}
+.seal{position:absolute;z-index:2;left:calc(50% - 19px);top:55px;color:#c64e69;font-size:36px}
+.flowers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px auto;max-width:450px}
+.flower,.memory{background:#fff5f6;border:1px solid #f0d1d8;border-radius:18px;padding:18px 10px;cursor:pointer;font-size:1.05rem}
+.flower span{display:block;font-size:2.4rem;margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:20px}
+.memory{font-size:.98rem}.message{min-height:50px;color:#b94e68;font-style:italic;margin-top:16px}
+.certificate{border:5px double #d99aa7;padding:22px;background:#fffaf4;margin:18px 0}
+.pendant{font-size:3.6rem;color:#a8a8b3;text-shadow:1px 2px 2px #777}
+footer{font-size:.85rem;margin-top:20px;color:#997f85}
+</style>
+</head>
+<body>
+<section class="page active" id="start"><div class="panel">
+<div style="font-size:3rem">🎀</div><h1>Our Little World</h1><p>A tiny place made just for us.</p>
+<button onclick="document.getElementById('passwordBox').classList.remove('hidden')">Click Our World 💗</button>
+<div id="passwordBox" class="hidden"><p>Enter our little secret</p><input id="pass" type="password" placeholder="Password"><br><button onclick="unlock()">Enter 💗</button><p id="error" class="small"></p></div>
+</div></section>
+<section class="page" id="welcome"><div class="panel"><h1>Welcome to our little world! 🎀</h1><div class="envelope" onclick="show('letter')"><div class="seal">♥</div></div><p>Tap the envelope to open your letter</p></div></section>
+<section class="page" id="letter"><div class="panel"><h1>A little letter 💌</h1><p>Hey I love you so much more than you know and I don't want to leave you, you're always special to me never make yourself down Ik you're so hardworking and you deserve more and more love.<br>I love you so much</p><button onclick="show('bouquet')">One more thing... 💗</button></div></section>
+<section class="page" id="bouquet"><div class="panel"><h1>A bouquet for you 💐</h1><p>Tap each flower</p><div class="flowers">
+<div class="flower" onclick="say('I love you so much')"><span>🩵🌷</span>Blue tulip</div>
+<div class="flower" onclick="say('You’re pearl to my ocean')"><span>🩷🌷</span>Pink tulip</div>
+<div class="flower" onclick="say('love you always and ever')"><span>💜🪻</span>Lavender</div>
+<div class="flower" onclick="say('I miss you')"><span>🌼</span>Dandelion</div></div><div class="message" id="flowerMessage"></div><button onclick="show('here')">If You Were Here... 💗</button></div></section>
+<section class="page" id="here"><div class="panel"><h1>If You Were Here... 🥹</h1><p>Choose a little moment</p><div class="cards">
+<div class="memory" onclick="sayHere('I’d give you the longest hug and forget about all the distance.')">A warm hug 🤍</div>
+<div class="memory" onclick="sayHere('I’d love to walk with you in the rain and make silly memories.')">Rainy days 🌧️</div>
+<div class="memory" onclick="sayHere('I’d take you for ice cream and probably steal a bite of yours.')">Ice cream dates 🍦</div>
+<div class="memory" onclick="sayHere('We’d stay up talking about everything and nothing.')">Late-night talks 🌙</div>
+<div class="memory" onclick="sayHere('I’d bring you flowers just to see you happy.')">Flower dates 🌷</div>
+<div class="memory" onclick="sayHere('I’d take a hundred pictures with you so we could keep every memory.')">Cute pictures 📸</div>
+<div class="memory" onclick="sayHere('We’d watch movies together, even if we ended up talking through them.')">Movie nights 🎬</div>
+<div class="memory" onclick="sayHere('Honestly, I wouldn’t need anything special. Just having you beside me would be enough.')">Just being together 💗</div>
+</div><div class="message" id="hereMessage"></div><button onclick="show('final')">A final little thing... 💞</button></div></section>
+<section class="page" id="final"><div class="panel"><div style="font-size:5rem;animation:pulse 1.3s infinite">❤️</div><h1>Distance is just a number.</h1><p>You're still my favourite person. ❤️</p><button onclick="show('keepsake')">Stay in my little world? 💗</button></div></section>
+<section class="page" id="keepsake"><div class="panel"><h1>Our little keepsakes 🎀</h1><div class="certificate"><div style="font-size:2rem">✧ ✧ ✧</div><h2>Two Hearts, One Little World</h2><p>This little certificate belongs to</p><h2>MOSES DAYAKAR</h2><p>&</p><h2>VEEKSHITHA</h2><p>Made with love, for a world of our own.</p><div style="font-size:2rem">✧ ✧ ✧</div></div><h2>Our pendant</h2><div class="pendant">♡<div style="font-size:1.1rem;margin-top:-42px;position:relative">M ♥ V</div></div><p class="small">A little reminder of our little world.</p></div></section>
+<script>
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function unlock(){if(document.getElementById('pass').value==='0417'){show('welcome')}else{document.getElementById('error').textContent='Try again 💗'}}
+function say(t){document.getElementById('flowerMessage').textContent=t}
+function sayHere(t){document.getElementById('hereMessage').textContent=t}
+</script>
+<style>@keyframes pulse{50%{transform:scale(1.12)}}</style>
+</body></html>
